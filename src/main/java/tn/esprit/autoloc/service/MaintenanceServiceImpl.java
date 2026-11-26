@@ -101,4 +101,14 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
 
         maintenanceRepository.deleteById(id);
     }
+
+    // Liste des maintenances par Id véhicule
+    @Override
+    public List<MaintenanceDTO> findByIdVehicule(Long idVehicule) {
+
+        return maintenanceRepository.findByVehiculeIdVehicule(idVehicule)
+                .stream()
+                .map(maintenanceMapper::toDto)
+                .toList();
+    }
 }

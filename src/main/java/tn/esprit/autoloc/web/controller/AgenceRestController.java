@@ -44,11 +44,11 @@ public class AgenceRestController {
     public ResponseEntity<AgenceDTO> ajouterAgence(
             @Valid @RequestBody AgenceDTO agenceDTO) {
 
-        AgenceDTO nouvelleAgence = agenceService.create(agenceDTO);
+
 
         return ResponseEntity
                 .status(HttpStatus.CREATED)
-                .body(nouvelleAgence);
+                .body(agenceService.create(agenceDTO));
     }
 
     // Afficher toutes les agences

@@ -134,4 +134,20 @@ public class VehiculeServiceImpl implements IVehiculeService {
 
         vehiculeRepository.deleteById(id);
     }
+
+    // Liste des véhicules par Id contrat
+    @Override
+    public List<VehiculeDTO> findByIdContrat(Long idContrat) {
+        return vehiculeRepository.findByIdContrat(idContrat).stream()
+                .map(vehiculeMapper::toDto)
+                .toList();
+    }
+
+    // Liste des véhicules par Id maintenance
+    @Override
+    public List<VehiculeDTO> findByIdMaintenance(Long idMaintenance) {
+        return vehiculeRepository.findByMaintenancesIdMaintenance(idMaintenance).stream()
+                .map(vehiculeMapper::toDto)
+                .toList();
+    }
 }

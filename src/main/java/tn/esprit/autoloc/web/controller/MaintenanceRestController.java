@@ -138,4 +138,14 @@ public class MaintenanceRestController {
                 )
         );
     }
+
+    // Afficher la liste des maintenances par Id véhicule
+    @GetMapping("/vehicule/{idVehicule}")
+    @Operation(summary = "Lister les maintenances d'un véhicule")
+    @ApiResponse(responseCode = "200", description = "Liste des maintenances du véhicule")
+    public ResponseEntity<List<MaintenanceDTO>> afficherParVehicule(
+            @PathVariable Long idVehicule) {
+
+        return ResponseEntity.ok(maintenanceService.findByIdVehicule(idVehicule));
+    }
 }

@@ -166,4 +166,24 @@ public class VehiculeRestController {
                 vehiculeService.affecterEquipementAVehicule(
                         idVehicule, idEquipement));
     }
+
+    // Afficher la liste des véhicules par Id contrat
+    @GetMapping("/contrat/{idContrat}")
+    @Operation(summary = "Lister les véhicules d'un contrat")
+    @ApiResponse(responseCode = "200", description = "Liste des véhicules du contrat")
+    public ResponseEntity<List<VehiculeDTO>> afficherParContrat(
+            @PathVariable Long idContrat) {
+
+        return ResponseEntity.ok(vehiculeService.findByIdContrat(idContrat));
+    }
+
+    // Afficher la liste des véhicules par Id maintenance
+    @GetMapping("/maintenance/{idMaintenance}")
+    @Operation(summary = "Lister les véhicules d'une maintenance")
+    @ApiResponse(responseCode = "200", description = "Liste des véhicules de la maintenance")
+    public ResponseEntity<List<VehiculeDTO>> afficherParMaintenance(
+            @PathVariable Long idMaintenance) {
+
+        return ResponseEntity.ok(vehiculeService.findByIdMaintenance(idMaintenance));
+    }
 }

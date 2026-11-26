@@ -116,4 +116,14 @@ public class ContratRestController {
 
         return ResponseEntity.noContent().build();
     }
+
+    // Afficher la liste des contrats par Id véhicule
+    @GetMapping("/vehicule/{idVehicule}")
+    @Operation(summary = "Lister les contrats d'un véhicule")
+    @ApiResponse(responseCode = "200", description = "Liste des contrats du véhicule")
+    public ResponseEntity<List<ContratDTO>> afficherParVehicule(
+            @PathVariable Long idVehicule) {
+
+        return ResponseEntity.ok(contratService.findByIdVehicule(idVehicule));
+    }
 }

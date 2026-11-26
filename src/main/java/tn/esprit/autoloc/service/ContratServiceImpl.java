@@ -97,4 +97,14 @@ public class ContratServiceImpl implements IContratService {
 
         contratRepository.deleteById(id);
     }
+
+    // Liste des contrats par Id véhicule
+    @Override
+    public List<ContratDTO> findByIdVehicule(Long idVehicule) {
+
+        return contratRepository.findByReservationVehiculeIdVehicule(idVehicule)
+                .stream()
+                .map(contratMapper::toDto)
+                .toList();
+    }
 }
