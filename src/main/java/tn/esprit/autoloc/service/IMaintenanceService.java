@@ -17,4 +17,7 @@ public interface IMaintenanceService {
     void deleteById(Long id);
 
     List<MaintenanceDTO> findByIdVehicule(Long idVehicule);
+
+    // Atelier 8
+    List<MaintenanceDTO> findByIdVehiculeJPQL(Long idVehicule);
 }

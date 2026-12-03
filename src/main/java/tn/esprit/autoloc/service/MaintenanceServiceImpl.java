@@ -111,4 +111,14 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
                 .map(maintenanceMapper::toDto)
                 .toList();
     }
+
+    // Atelier 8 - Liste des maintenances par Id véhicule (JPQL)
+    @Override
+    public List<MaintenanceDTO> findByIdVehiculeJPQL(Long idVehicule) {
+
+        return maintenanceRepository.findMaintenancesByIdVehiculeJPQL(idVehicule)
+                .stream()
+                .map(maintenanceMapper::toDto)
+                .toList();
+    }
 }

@@ -23,5 +23,8 @@ public interface IVehiculeService {
 
     List<VehiculeDTO> findByIdContrat(Long idContrat);
 
-    List<VehiculeDTO> findByIdMaintenance(Long idMaintenance);
+    // Atelier 8
+    List<VehiculeDTO> findByIdMaintenanceJPQL(Long idMaintenance);
+
+    List<VehiculeDTO> findByIdMaintenanceSQL(Long idMaintenance);
 }

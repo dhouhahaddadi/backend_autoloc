@@ -138,15 +138,23 @@ public class VehiculeServiceImpl implements IVehiculeService {
     // Liste des véhicules par Id contrat
     @Override
     public List<VehiculeDTO> findByIdContrat(Long idContrat) {
-        return vehiculeRepository.findByIdContrat(idContrat).stream()
+        return vehiculeRepository.findByReservationsContratIdContrat(idContrat).stream()
                 .map(vehiculeMapper::toDto)
                 .toList();
     }
 
-    // Liste des véhicules par Id maintenance
+    // Atelier 8 - Liste des véhicules par Id maintenance (JPQL)
     @Override
-    public List<VehiculeDTO> findByIdMaintenance(Long idMaintenance) {
-        return vehiculeRepository.findByMaintenancesIdMaintenance(idMaintenance).stream()
+    public List<VehiculeDTO> findByIdMaintenanceJPQL(Long idMaintenance) {
+        return vehiculeRepository.findVehiculesByIdMaintenanceJPQL(idMaintenance).stream()
+                .map(vehiculeMapper::toDto)
+                .toList();
+    }
+
+    // Atelier 8 - Liste des véhicules par Id maintenance (SQL natif)
+    @Override
+    public List<VehiculeDTO> findByIdMaintenanceSQL(Long idMaintenance) {
+        return vehiculeRepository.findVehiculesByIdMaintenanceSQL(idMaintenance).stream()
                 .map(vehiculeMapper::toDto)
                 .toList();
     }

@@ -177,13 +177,23 @@ public class VehiculeRestController {
         return ResponseEntity.ok(vehiculeService.findByIdContrat(idContrat));
     }
 
-    // Afficher la liste des véhicules par Id maintenance
-    @GetMapping("/maintenance/{idMaintenance}")
-    @Operation(summary = "Lister les véhicules d'une maintenance")
+    // Atelier 8 - Afficher la liste des véhicules par Id maintenance (JPQL)
+    @GetMapping("/maintenance/{idMaintenance}/jpql")
+    @Operation(summary = "Lister les véhicules d'une maintenance (JPQL)")
     @ApiResponse(responseCode = "200", description = "Liste des véhicules de la maintenance")
-    public ResponseEntity<List<VehiculeDTO>> afficherParMaintenance(
+    public ResponseEntity<List<VehiculeDTO>> afficherParMaintenanceJPQL(
             @PathVariable Long idMaintenance) {
 
-        return ResponseEntity.ok(vehiculeService.findByIdMaintenance(idMaintenance));
+        return ResponseEntity.ok(vehiculeService.findByIdMaintenanceJPQL(idMaintenance));
+    }
+
+    // Atelier 8 - Afficher la liste des véhicules par Id maintenance (SQL natif)
+    @GetMapping("/maintenance/{idMaintenance}/sql")
+    @Operation(summary = "Lister les véhicules d'une maintenance (SQL natif)")
+    @ApiResponse(responseCode = "200", description = "Liste des véhicules de la maintenance")
+    public ResponseEntity<List<VehiculeDTO>> afficherParMaintenanceSQL(
+            @PathVariable Long idMaintenance) {
+
+        return ResponseEntity.ok(vehiculeService.findByIdMaintenanceSQL(idMaintenance));
     }
 }

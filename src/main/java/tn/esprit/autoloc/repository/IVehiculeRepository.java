@@ -10,12 +10,22 @@ import java.util.List;
 public interface IVehiculeRepository
         extends JpaRepository<Vehicule, Long> {
 
-    // Véhicules d'un contrat : Contrat -> Reservation -> Vehicule
-    // (Vehicule ne connaît pas ses réservations, donc on écrit la requête JPQL)
-    @Query("SELECT r.vehicule FROM Reservation r WHERE r.contrat.idContrat = :idContrat")
-    List<Vehicule> findByIdContrat(@Param("idContrat") Long idContrat);
+    // Atelier 7 - Véhicules d'un contrat (mots-clés) :
+    // Vehicule.reservations -> Reservation.contrat -> Contrat.idContrat
+    List<Vehicule> findByReservationsContratIdContrat(Long idContrat);
 
-    // Véhicules d'une maintenance : requête générée à partir du nom
-    // Vehicule.maintenances -> Maintenance.idMaintenance
-    List<Vehicule> findByMaintenancesIdMaintenance(Long idMaintenance);
+    // Atelier 8 - Véhicules d'une maintenance en JPQL
+    // On écrit les noms des CLASSES et ATTRIBUTS Java (Maintenance, vehicule, idMaintenance).
+    // On part de Maintenance car seule Maintenance connaît son véhicule (diagramme).
+    @Query("SELECT m.vehicule FROM Maintenance m WHERE m.idMaintenance = :idMaintenance")
+    List<Vehicule> findVehiculesByIdMaintenanceJPQL(@Param("idMaintenance") Long idMaintenance);
+
+    // Atelier 8 - Véhicules d'une maintenance en SQL natif
+    // On écrit les noms des TABLES et COLONNES MySQL (vehicule, maintenance, id_vehicule...).
+    // nativeQuery = true : la requête est envoyée telle quelle à MySQL.
+    @Query(value = "SELECT v.* FROM vehicule v "
+            + "JOIN maintenance m ON m.vehicule_id_vehicule = v.id_vehicule "
+            + "WHERE m.id_maintenance = :idMaintenance",
+            nativeQuery = true)
+    List<Vehicule> findVehiculesByIdMaintenanceSQL(@Param("idMaintenance") Long idMaintenance);
 }

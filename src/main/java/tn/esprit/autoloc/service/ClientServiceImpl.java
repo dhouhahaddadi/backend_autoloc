@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.service;
 
+import java.time.LocalDate;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -26,6 +27,11 @@ public class ClientServiceImpl implements IClientService {
 
         // Conversion DTO vers Entity
         Client client = clientMapper.toEntity(dto);
+
+        // Date d'inscription obligatoire en base : par défaut, la date du jour
+        if (client.getDateInscription() == null) {
+            client.setDateInscription(LocalDate.now());
+        }
 
         // Enregistrement
         Client saved = clientRepository.save(client);
@@ -67,7 +73,10 @@ public class ClientServiceImpl implements IClientService {
         existant.setEmail(dto.getEmail());
         existant.setTelephone(dto.getTelephone());
         existant.setNumPermis(dto.getNumPermis());
-        existant.setDateInscription(dto.getDateInscription());
+        // On garde l'ancienne date si aucune nouvelle n'est envoyée
+        if (dto.getDateInscription() != null) {
+            existant.setDateInscription(dto.getDateInscription());
+        }
 
         // Sauvegarder les modifications
         Client updated = clientRepository.save(existant);

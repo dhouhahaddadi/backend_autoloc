@@ -148,4 +148,14 @@ public class MaintenanceRestController {
 
         return ResponseEntity.ok(maintenanceService.findByIdVehicule(idVehicule));
     }
+
+    // Atelier 8 - Afficher la liste des maintenances par Id véhicule (JPQL)
+    @GetMapping("/vehicule/{idVehicule}/jpql")
+    @Operation(summary = "Lister les maintenances d'un véhicule (JPQL)")
+    @ApiResponse(responseCode = "200", description = "Liste des maintenances du véhicule")
+    public ResponseEntity<List<MaintenanceDTO>> afficherParVehiculeJPQL(
+            @PathVariable Long idVehicule) {
+
+        return ResponseEntity.ok(maintenanceService.findByIdVehiculeJPQL(idVehicule));
+    }
 }

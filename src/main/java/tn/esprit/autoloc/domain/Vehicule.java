@@ -38,6 +38,9 @@ public class Vehicule {
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(name = "vehicule_equipement")
     private Set<Equipement>  equipements=new HashSet<>();
-    @OneToMany(mappedBy="vehicule",cascade=CascadeType.PERSIST, fetch=FetchType.LAZY)
-    private List<Maintenance> maintenances=new ArrayList<>();
+    // Diagramme : Vehicule 1 --- * Reservation (association bidirectionnelle)
+    // Pas de liste de maintenances : la flèche Maintenance --> Vehicule
+    // indique que seule Maintenance connaît son véhicule (unidirectionnelle).
+    @OneToMany(mappedBy = "vehicule", fetch = FetchType.LAZY)
+    private List<Reservation> reservations = new ArrayList<>();
 }
